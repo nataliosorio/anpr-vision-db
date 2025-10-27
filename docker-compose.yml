@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  anprvision-postgres-develop:
+    image: postgres:16
+    container_name: anprvision-postgres-develop
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: anprvision_develop
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_develop:/var/lib/postgresql/data
+    networks:
+      - network_develop
+
+  anprvision-postgres-qa:
+    image: postgres:16
+    container_name: anprvision-postgres-qa
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: anprvision_qa
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata_qa:/var/lib/postgresql/data
+    networks:
+      - network_qa
+
+  anprvision-postgres-staging:
+    image: postgres:16
+    container_name: anprvision-postgres-staging
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: anprvision_staging
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata_staging:/var/lib/postgresql/data
+    networks:
+      - network_staging
+
+  anprvision-postgres-prod:
+    image: postgres:16
+    container_name: anprvision-postgres-prod
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: anprvision_prod
+    ports:
+      - "5436:5432"
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+    networks:
+      - network_prod
+
+volumes:
+  pgdata_develop:
+  pgdata_qa:
+  pgdata_staging:
+  pgdata_prod:
+
+networks:
+  network_develop:
+  network_qa:
+  network_staging:
+  network_prod:
